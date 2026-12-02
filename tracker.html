@@ -123,6 +123,12 @@ td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .empty{padding:18px;text-align:center;color:var(--muted)}
 .next{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 @media (prefers-reduced-motion:no-preference){.bar>i{transition:width .25s}}
+.res-row{cursor:default}
+.res-row a{color:var(--accent)}
+.res-d{border-top:1px solid var(--line);padding:10px 0}
+.res-d:first-of-type{border-top:0}
+.res-d summary{cursor:pointer;font-weight:600;min-height:28px}
+.res-d pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
 /* mobile */
 @media (max-width:640px){
   body{font-size:16px}
@@ -243,7 +249,36 @@ var DOW=[1,2,3,4,5,6,0]; // Mon..Sun -> getDay
 var DOD=['I understand the requirement and acceptance criteria','I investigated the existing frontend, backend and database flow','I designed the approach before coding','Frontend and backend changes are complete','Errors and edge cases are handled','Tests written or updated','Tested locally: happy path, failures, permissions','Reviewed my own diff and removed unrelated changes','PR raised and review feedback addressed','Deployment verified and outcome documented','Explained it end to end without Claude'];
 var TOPICS=['Arrays','Strings','Hash map','Two pointers','Sliding window','Binary search','Stack / queue','Linked list','Recursion','Trees','Graphs','DP','SQL','Other'];
 var STATUSES=['Research','Applied','Screening','Interview','Offer','Rejected'];
-var TABS=[['overview','Overview'],['today','Today'],['roadmap','Roadmap'],['dsa','DSA'],['stories','Work stories'],['jobs','Jobs']];
+var TABS=[['overview','Overview'],['today','Today'],['roadmap','Roadmap'],['dsa','DSA'],['stories','Work stories'],['jobs','Jobs'],['resources','Resources']];
+
+/* ---------- resources ---------- */
+var COURSES=[
+ {k:'mdn',t:'MDN JavaScript Guide',u:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',m:'Dec',d:'Fundamentals, closures, async programming'},
+ {k:'ts',t:'TypeScript Handbook',u:'https://www.typescriptlang.org/docs/handbook/intro.html',m:'Dec',d:'Types, generics, narrowing, utility types'},
+ {k:'react',t:'React Learn (react.dev)',u:'https://react.dev/learn',m:'Dec',d:'Rendering, state, effects, hooks, performance'},
+ {k:'fso',t:'Full Stack Open (University of Helsinki)',u:'https://fullstackopen.com/en/',m:'Dec–Feb',d:'Pick modules: React, APIs, testing, databases. Free.'},
+ {k:'py',t:'Official Python Tutorial',u:'https://docs.python.org/3/tutorial/',m:'Jan',d:'Python fundamentals, data structures, OOP'},
+ {k:'fastapi',t:'FastAPI Tutorial',u:'https://fastapi.tiangolo.com/tutorial/',m:'Jan',d:'Routers, Pydantic, dependencies, auth, async'},
+ {k:'pg',t:'PostgreSQL Tutorial and Docs',u:'https://www.postgresql.org/docs/current/tutorial.html',m:'Feb',d:'SQL, joins, indexes, transactions, query plans'},
+ {k:'docker',t:'Docker Get Started',u:'https://docs.docker.com/get-started/',m:'Feb',d:'Dockerfile, Compose, environments'},
+ {k:'aws',t:'AWS Skill Builder',u:'https://skillbuilder.aws/',m:'Feb onwards',d:'IAM, S3, RDS, deployment. Deploy first, certify later.'},
+ {k:'neet',t:'NeetCode Roadmap',u:'https://neetcode.io/roadmap',m:'Dec–May',d:'DSA patterns: arrays, hashing, binary search, trees, graphs'}
+];
+var CLAUDE_RULES=[['December','Ask for explanations and hints before code'],['January','Write API logic yourself, use Claude for review'],['February','Design DB queries and deployment yourself'],['March','Design architecture yourself, ask Claude to challenge it'],['April','Solve interview problems before checking solutions'],['May','Use Claude mainly for mock interviews and feedback']];
+var PROMPTS=[
+ ['Senior engineer mentor (use for any feature)','Act as a senior software engineer reviewing my implementation.\nI want to implement this feature myself and improve my engineering skills.\n\nBefore writing any code:\n- Explain the existing architecture and relevant files.\n- Break the requirement into smaller implementation steps.\n- Explain possible approaches and their trade-offs.\n- Identify edge cases, security risks and performance concerns.\n- Ask me to choose an implementation approach.\n\nDuring implementation:\n- Do not generate the entire feature at once.\n- Explain important code changes and follow existing project conventions.\n- Point out mistakes in my approach and suggest tests for each important component.\n\nAfter implementation:\n- Review the code, identify potential bugs and missing tests.\n- Explain how the feature works end to end.\n- Give me five questions to check whether I genuinely understand it.\n\nMy objective is to become an independent full-stack engineer, not just finish tickets.'],
+ ['1. Architecture investigation','I have been assigned this story: [paste requirement].\nDo not modify any code.\nInvestigate the existing codebase and explain:\n- The current end-to-end functionality.\n- Relevant frontend and backend files.\n- API endpoints and database dependencies.\n- Existing business logic.\n- Potential impact of this requirement.\n- Missing information or possible edge cases.\nGive me a technical investigation report before suggesting implementation.'],
+ ['2. Subtask planning','Based on the story and your investigation, break this feature into Jira subtasks.\nFor each subtask provide: title, description, technical changes, dependencies, acceptance criteria, testing requirements and estimated effort.\nKeep tasks small enough to track independently.\nDo not write code yet.'],
+ ['3. Implementation assistance','I am implementing subtask: [subtask name].\nMy proposed approach is: [your approach].\nReview my approach first. Identify mistakes, edge cases and possible architectural problems.\nThen help me implement this subtask incrementally. Explain the important code changes and do not modify unrelated functionality.\nWait for me to verify each major implementation step.'],
+ ['4. Code review','Review my current implementation as a senior engineer.\nCheck: functional correctness, type safety, error handling, security and authorization, database consistency, performance, code duplication, missing test cases, regression risks.\nPrioritize critical issues first. Do not change code until you explain the findings.']
+];
+var TEMPLATES=[
+ ['Engineering story template','Engineering Story: [title]\nDate:\nProject:\nTicket ID:\nStatus: In Progress / Completed\n\n1. Problem — what problem are we solving?\n2. Expected behaviour — what should happen for the user?\n3. Technical investigation — files, components, endpoints, tables, dependencies\n4. Proposed solution — approach before writing code\n5. Implementation — frontend, backend, database, API changes\n6. Testing — happy path, invalid inputs, edge cases, API failure, permissions, regression\n7. Completion — PR, deployment, verification, known limitations\n8. What I learned\n9. Interview questions this story answers\n10. What I would improve next time'],
+ ['Daily Jira update','[TICKET] – [Title]\n\nCompleted:\n- \n\nIn progress:\n- \n\nNext:\n- \n\nBlockers:\n- None currently. (If blocked: what blocks me, its impact, what decision or support I need.)'],
+ ['Topic note (5 questions)','Topic: \n1. What is it?\n2. Why do we use it?\n3. How does it work internally?\n4. Where have I used it in a real project?\n5. Can I explain it without notes or Claude? (yes / not yet)'],
+ ['Friday self-check','If Claude were unavailable tomorrow, could I still understand, debug and complete the feature assigned to me?\n- What problem does this code solve?\n- Why did I choose this approach?\n- What happens when an API fails?\n- How does data move through the application?\n- What would break if this component were removed?']
+];
+var STORY_FLOW='Requirement → Investigation → Design → Subtasks → Implementation → Testing → PR → Deployment → Documentation → Closure';
 
 /* ---------- state ---------- */
 var KEY='career-sprint-v1';
@@ -554,11 +589,39 @@ function vJobs(){
   return h+'</div>';
 }
 
+function vResources(){
+  var cur=curMonthIdx(),h='';
+  var done=COURSES.filter(function(c){return S.checks['res-'+c.k]}).length;
+  h+='<section class="card"><div class="card-head"><div><h2>Courses and docs</h2><div class="small muted">All free. Follow them in order; tick one when you have finished the parts you need.</div></div><span class="num"><b>'+done+' / '+COURSES.length+'</b></span></div>';
+  COURSES.forEach(function(c){
+    var id='res-'+c.k;
+    h+='<div class="item res-row'+(S.checks[id]?' done':'')+'"><input type="checkbox" data-act="check" data-id="'+id+'"'+(S.checks[id]?' checked':'')+' aria-label="Finished '+esc(c.t)+'">'
+     +'<span><a href="'+c.u+'" target="_blank" rel="noopener noreferrer"><b>'+esc(c.t)+'</b></a> <span class="pill">'+esc(c.m)+'</span><span class="wk-note">'+esc(c.d)+'</span></span></div>'});
+  h+='<p class="small muted" style="margin-top:10px">Don\'t chase an AWS certificate first. Learn to deploy, set permissions and read logs; a certificate without that won\'t fix interview gaps.</p></section>';
+
+  h+='<section class="card"><h2>How to use Claude, month by month</h2><div class="small muted" style="margin-bottom:6px">15-minute rule: think on your own first, then ask.</div>';
+  CLAUDE_RULES.forEach(function(r,i){h+='<div class="metric"><span><b>'+r[0]+'</b>'+(i===cur?' <span class="pill">now</span>':'')+'</span><span class="small">'+esc(r[1])+'</span></div>'});
+  h+='</section>';
+
+  h+='<section class="card"><h2>Story workflow</h2><p class="small" style="margin:6px 0 0">'+esc(STORY_FLOW)+'</p></section>';
+
+  function block(title,list,prefix){
+    var s='<section class="card"><h2>'+title+'</h2>';
+    list.forEach(function(p,i){
+      s+='<details class="res-d"><summary>'+esc(p[0])+'</summary><pre id="'+prefix+i+'">'+esc(p[1])+'</pre>'
+       +'<button class="btn" type="button" data-act="copy" data-id="'+prefix+i+'">Copy</button></details>'});
+    return s+'</section>';
+  }
+  h+=block('Claude prompts for office stories',PROMPTS,'pr');
+  h+=block('Templates',TEMPLATES,'tp');
+  return h;
+}
+
 /* ---------- render ---------- */
 function render(){
   var tabs=$('#tabs');
   tabs.innerHTML=TABS.map(function(t){return '<a href="#'+t[0]+'"'+(t[0]===view?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('');
-  var fn={overview:vOverview,today:vToday,roadmap:vRoadmap,dsa:vDsa,stories:vStories,jobs:vJobs}[view]||vOverview;
+  var fn={overview:vOverview,today:vToday,roadmap:vRoadmap,dsa:vDsa,stories:vStories,jobs:vJobs,resources:vResources}[view]||vOverview;
   var y=window.scrollY;
   $('#view').innerHTML=fn();
   window.scrollTo(0,y);
@@ -597,6 +660,12 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('button[data-act]');
   if(!b)return;
   var a=b.getAttribute('data-act'),n=+b.getAttribute('data-n'),id=b.getAttribute('data-id');
+  if(a==='copy'){
+    var txt=document.getElementById(id).textContent;
+    var ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,function(){b.textContent='Select and copy manually'})}
+    return;
+  }
   if(a==='check'){S.checks[id]=true}
   else if(a==='wk'){curWeek=addDays(curWeek,7*n);render();return}
   else if(a==='day'){curDay=addDays(curDay,n);render();return}
